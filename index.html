@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hareesh J | Full Stack MERN Developer</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-subtle: rgba(56, 189, 248, 0.12);
+      --border: #334155;
+      --success: #34d399;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-subtle: rgba(2, 132, 199, 0.1);
+      --border: #e2e8f0;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-subtle);
+      color: var(--accent);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #0f172a;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-item h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .metric-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-domain {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .impact-pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--success);
+      background: rgba(52, 211, 153, 0.1);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+    }
+
+    .skill-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      color: var(--accent);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .exp-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .exp-header h3 {
+      font-size: 1.2rem;
+    }
+
+    .exp-meta {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .exp-company {
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+    }
+
+    .exp-item ul {
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .exp-item li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Education & Certs */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.6rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .cert-list {
+      list-style: none;
+    }
+
+    .cert-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-box p {
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        gap: 1rem;
+      }
+      .hide-mobile {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">Hareesh<span>.dev</span></div>
+      <nav>
+        <ul>
+          <li class="hide-mobile"><a href="#projects">Projects</a></li>
+          <li class="hide-mobile"><a href="#skills">Skills</a></li>
+          <li class="hide-mobile"><a href="#experience">Experience</a></li>
+          <li class="hide-mobile"><a href="#contact">Contact</a></li>
+          <li><button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">☀️ Light</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="badge">Available for Full Stack & Frontend Opportunities • Chennai, India</div>
+      <h1>Hi, I'm Hareesh J.</h1>
+      <h2>Full Stack MERN Developer & Core Banking Specialist</h2>
+      <p>
+        Results-driven developer with <strong>5.6+ years of experience</strong> designing, modernizing, and deploying scalable web applications. I specialize in turning legacy financial systems into high-performance <strong>React.js</strong> and <strong>Node.js</strong> platforms.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore My Work</a>
+        <a href="mailto:hareeshisnow@gmail.com" class="btn btn-outline">Email Me</a>
+        <button class="btn btn-outline" id="copyEmailBtn">Copy Email</button>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric-item">
+          <h3>5.6+ Yrs</h3>
+          <p>Full Stack Engineering Experience</p>
+        </div>
+        <div class="metric-item">
+          <h3>30% Faster</h3>
+          <p>Load Times via Legacy-to-React Migrations</p>
+        </div>
+        <div class="metric-item">
+          <h3>4+ Banks</h3>
+          <p>Enterprise Finacle & Retail Solutions Delivered</p>
+        </div>
+        <div class="metric-item">
+          <h3>Agile / CI-CD</h3>
+          <p>End-to-End Microservices & Cloud Delivery</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Enterprise banking portals, UI modernizations, and high-concurrency payment modules.</p>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-domain">Retail Banking</div>
+            <h3>PNB – Retail Banking Portal</h3>
+            <p>Built an end-to-end full-stack retail banking web portal featuring secure JWT-based authentication, protected middleware routes, and responsive customer workflows.</p>
+            <div class="impact-pill">✓ End-to-End JWT Security & Auth</div>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">React.js</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">JWT</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-domain">UI Modernization</div>
+            <h3>BOB & IDBI Bank Migration</h3>
+            <p>Migrated legacy Polymer.js banking user interfaces to a modern React.js and Node.js architecture, implementing lazy loading, caching strategies, and reusable components.</p>
+            <div class="impact-pill">✓ 30% Reduction in Page Load Time</div>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">React.js</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Polymer.js</span>
+            <span class="tag">Redux</span>
+            <span class="tag">Webpack</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-domain">International Banking</div>
+            <h3>Khan Bank – Multilingual Portal</h3>
+            <p>Engineered dynamic, multilingual React.js UI components integrated seamlessly with Express REST APIs and MongoDB to deliver localized banking experiences.</p>
+            <div class="impact-pill">✓ Multi-Locale Dynamic UI Architecture</div>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">React.js</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Context API</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-domain">Corporate Finance</div>
+            <h3>Trade Finance & Payments</h3>
+            <p>Developed high-traffic corporate payment and trade finance modules engineered with microservices architecture and robust concurrency handling.</p>
+            <div class="impact-pill">✓ High-Traffic Concurrency Handling</div>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Technical Arsenal</h2>
+      <p class="section-subtitle">Core technologies, frameworks, and enterprise engineering practices.</p>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Frontend Development</h3>
+          <div class="tech-tags">
+            <span class="tag">React.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">Redux</span>
+            <span class="tag">Context API</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Polymer.js</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Backend & Architecture</h3>
+          <div class="tech-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">RESTful APIs</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">JWT Auth</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Databases</h3>
+          <div class="tech-tags">
+            <span class="tag">MongoDB</span>
+            <span class="tag">PostgreSQL (SQL)</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>DevOps, Tools & Domain</h3>
+          <div class="tech-tags">
+            <span class="tag">Git / GitHub / GitLab</span>
+            <span class="tag">CI/CD</span>
+            <span class="tag">Webpack & Babel</span>
+            <span class="tag">Postman</span>
+            <span class="tag">Jira / Agile Scrum</span>
+            <span class="tag">Finacle Core Banking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-subtitle">Delivering production banking software at enterprise scale.</p>
+
+      <div class="timeline">
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>Technology Analyst</h3>
+            <span class="exp-meta">Apr 2022 – May 2024</span>
+          </div>
+          <div class="exp-company">Infosys Ltd • Bangalore, India</div>
+          <ul>
+            <li>Designed and implemented end-to-end MERN stack features for Finacle core banking products.</li>
+            <li>Migrated legacy Polymer.js applications to React.js + Node.js, reducing page load times by 30%.</li>
+            <li>Built secure REST APIs and Express middleware for authentication and data management.</li>
+            <li>Developed interactive dashboard analytics components using React hooks and charting libraries.</li>
+            <li>Implemented microservices architecture for modular backend scalability in Agile Scrum teams.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>Senior Systems Engineer</h3>
+            <span class="exp-meta">Jan 2019 – Apr 2022</span>
+          </div>
+          <div class="exp-company">Infosys Ltd • Bangalore, India</div>
+          <ul>
+            <li>Developed responsive React.js user interfaces integrated with Node.js and Express APIs.</li>
+            <li>Optimized frontend runtime performance through code-splitting, lazy loading, and caching strategies.</li>
+            <li>Enhanced server-side business logic with resilient Node.js services.</li>
+            <li>Streamlined CI/CD pipelines and Git-based branching workflows across cross-functional squads.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="credentials">
+      <h2 class="section-title">Education & Certifications</h2>
+      <p class="section-subtitle">Academic background and verified industry credentials.</p>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Education</h3>
+          <p style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem;">Bachelor of Engineering (B.E.) in Information Technology</p>
+          <p style="color: var(--text-secondary);">Sikkim Manipal University</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Certifications</h3>
+          <ul class="cert-list">
+            <li>Google Project Management Professional Certificate</li>
+            <li>Infosys Global Agile Certified</li>
+            <li>Agile with Atlassian Jira</li>
+            <li>Tricentis Certified Automation Specialist (Level 1 & 2)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2>Let's Build Something Great Together</h2>
+        <p>Based in Chennai, India and open to Full Stack MERN, Frontend React, or FinTech engineering roles.</p>
+        <div class="contact-links">
+          <a href="mailto:hareeshisnow@gmail.com" class="btn btn-primary">hareeshisnow@gmail.com</a>
+          <a href="tel:+917031113514" class="btn btn-outline">+91 7031113514</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Hareesh J • Full Stack MERN Developer • Built with clean HTML, CSS & JS</p>
+  </footer>
+
+  <script>
+    // Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme');
+      if (currentTheme === 'light') {
+        root.removeAttribute('data-theme');
+        themeToggle.textContent = '☀️ Light';
+      } else {
+        root.setAttribute('data-theme', 'light');
+        themeToggle.textContent = '🌙 Dark';
+      }
+    });
+
+    // Copy Email Button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('hareeshisnow@gmail.com').then(() => {
+        const originalText = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = '✓ Copied!';
+        setTimeout(() => {
+          copyEmailBtn.textContent = originalText;
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
